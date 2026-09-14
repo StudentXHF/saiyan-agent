@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>赛研智办｜大学生竞赛全流程自主执行智能体</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">赛研智办 <span>Competition Agent</span></div>
+      <div class="subtitle">大学生竞赛全流程自主执行智能体 · 本地优先</div>
+    </div>
+    <div id="serverStatus" class="server-status">正在读取配置…</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar card">
+      <div class="section-title">历史任务</div>
+      <button class="btn secondary full" id="newTaskBtn">＋ 新建任务</button>
+      <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="card hero">
+        <div>
+          <div class="eyebrow">从条件到可验收成果</div>
+          <h1>输入参赛条件，执行检索、核验、匹配、计划与导出</h1>
+          <p>真实模式只使用真实模型与工具调用；离线模式只使用明确标注的模拟数据。系统不会代报名、缴费、发邮件，也不会代做竞赛解题。</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="运行模式">
+          <label><input type="radio" name="mode" value="offline" checked /> 离线示例</label>
+          <label><input type="radio" name="mode" value="real" /> 真实模式</label>
+        </div>
+      </div>
+
+      <div id="modeBanner" class="banner warning"><strong>离线示例，非实时检索</strong>：将使用仓库内明确标注的模拟赛事数据，不调用模型 API。</div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <div class="section-title">1. 需求填写</div>
+            <div class="muted">关键条件缺失时会列入待核验，不会自动判定为符合。</div>
+          </div>
+          <div id="taskIdBadge" class="pill">尚未创建任务</div>
+        </div>
+
+        <div class="form-grid">
+          <label>任务名称<input id="title" value="高校竞赛调研与参赛准备" /></label>
+          <label>身份<select id="identity"><option>研究生</option><option>本科生</option><option>其他</option></select></label>
+          <label>学校<input id="school" placeholder="例如：电子科技大学" /></label>
+          <label>专业<input id="major" placeholder="例如：电子信息" /></label>
+          <label class="span2">技能<input id="skills" placeholder="例如：Python、AI应用、FastAPI、前端" /></label>
+          <label>参赛方式<select id="teamMode"><option>个人</option><option>团队</option><option>不限</option></select></label>
+          <label>现有队员人数<input id="teamSize" type="number" min="1" value="1" /></label>
+          <label>指导教师<select id="advisor"><option>不确定</option><option>有</option><option>无</option></select></label>
+          <label>每周可投入小时<input id="weeklyHours" type="number" min="0" value="8" /></label>
+          <label class="span2">兴趣方向<input id="interests" placeholder="例如：编程、智能体、软件设计" /></label>
+          <label>报名费预算（元）<input id="feeBudget" type="number" min="0" value="0" /></label>
+          <label>开发预算（元）<input id="devBudget" type="number" min="0" value="300" /></label>
+          <label>形式偏好<select id="formatPreference"><option>线上优先</option><option>线下可接受</option><option>不限</option></select></label>
+          <label>地域限制<input id="regionLimit" placeholder="例如：成都/线上；留空为不限" /></label>
+          <label>报名截止起<input id="deadlineStart" type="date" /></label>
+          <label>报名截止止<input id="deadlineEnd" type="date" /></label>
+          <label class="checkline span2"><input id="cashPriority" type="checkbox" checked /> 优先现金奖金确定性</label>
+          <label class="span2">自然语言补充<textarea id="naturalLanguage" rows="3" placeholder="例如：希望一个人也能完成，最好 9 月底前报名，线下活动不要太远。"></textarea></label>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" id="saveTaskBtn">保存任务</button>
+          <button class="btn primary" id="runTaskBtn">开始执行</button>
+        </div>
+      </div>
+
+      <div id="sourceCard" class="card hidden">
+        <div class="section-head">
+          <div><div class="section-title">2. 真实来源</div><div class="muted">搜索服务未配置时，必须通过此处提供公开官方网址或上传通知。</div></div>
+        </div>
+        <div class="source-grid">
+          <input id="sourceUrl" placeholder="https://官方赛事网址" />
+          <button class="btn secondary" id="addUrlBtn">添加网址</button>
+          <input id="sourceFile" type="file" accept=".pdf,.txt,.md,.markdown" />
+          <button class="btn secondary" id="uploadBtn">上传通知</button>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-title">3. 执行计划</div>
+          <div id="executionPlan" class="empty">执行后展示结构化计划。</div>
+        </div>
+        <div class="card">
+          <div class="section-title">实际调用统计</div>
+          <div id="usageStats" class="metrics"><div><strong>0</strong><span>模型请求</span></div><div><strong>0</strong><span>工具调用</span></div><div><strong>0</strong><span>Token</span></div></div>
+          <div class="muted small">仅显示本任务真实可观测统计；服务商账户剩余额度未知时不会估算。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">4. 执行事件与工具状态</div>
+        <div id="eventLog" class="event-log"><div class="empty">暂无执行事件。</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div><div class="section-title">5. 赛事推荐与证据</div><div class="muted">先做硬资格筛选，再做适配排序；适配分不是获奖概率。</div></div>
+        </div>
+        <div id="summaryBox" class="summary hidden"></div>
+        <div id="competitionList" class="competition-list"><div class="empty">执行后展示赛事结果。</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-title">6. 本地任务状态</div>
+          <div id="taskItems" class="empty">选择赛事并生成参赛准备计划后显示。</div>
+        </div>
+        <div class="card">
+          <div class="section-title">7. 成果导出</div>
+          <p class="muted">实际生成 UTF-8 Markdown、带 BOM 的 CSV、JSON 与 ZIP 参赛准备包。</p>
+          <button class="btn primary" id="exportBtn" disabled>生成导出文件</button>
+          <div id="exportLinks" class="export-links"></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </section>
+  </main>
+<script src="/static/app.js"></script>
+</body>
+</html>

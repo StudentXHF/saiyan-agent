@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+data/*.db
+uploads/*
+!uploads/.gitkeep
+exports/*
+!exports/.gitkeep
+tmp/
+.DS_Store

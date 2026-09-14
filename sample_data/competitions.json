@@ -1,0 +1,103 @@
+[
+  {
+    "id": "demo-ai-app-2026",
+    "name": "【模拟】2026 校园 AI 应用创新实践赛",
+    "organizer": "【模拟】高校人工智能实践联盟",
+    "official_url": "https://example.com/simulated-ai-app-2026",
+    "eligible_identities": ["本科生", "研究生"],
+    "team": {"min": 1, "max": 4},
+    "advisor_required": false,
+    "registration_deadline": "2026-09-16",
+    "submission_deadline": "2026-09-30",
+    "format": "online",
+    "location": "线上",
+    "registration_fee": 0,
+    "prizes": {"cash": "一等奖 8000 元（模拟）", "compute": "未公布", "voucher": "未公布", "physical": "未公布"},
+    "award_slots": "一等奖 2 个、二等奖 4 个（模拟）",
+    "work_requirements": "提交项目说明、代码仓库地址与 3 分钟演示视频（模拟）",
+    "attachment_requirements": "项目说明 PDF；视频链接（模拟）",
+    "tags": ["AI应用", "智能体", "Python", "软件设计", "Web"],
+    "sources": [
+      {"url": "https://example.com/simulated-ai-app-2026", "retrieved_at": "模拟数据，不对应真实网页", "evidence": "模拟通知：高校在读本科生/研究生可个人或 2-4 人组队，指导教师非强制；报名截至 2026-09-16。"}
+    ],
+    "unconfirmed": [],
+    "conflicts": [],
+    "data_notice": "模拟赛事数据，仅用于离线功能演示，非真实比赛。"
+  },
+  {
+    "id": "demo-team-required-2026",
+    "name": "【模拟】2026 大学生软件协作挑战赛",
+    "organizer": "【模拟】大学生软件创新中心",
+    "official_url": "https://example.com/simulated-team-2026",
+    "eligible_identities": ["本科生", "研究生"],
+    "team": {"min": 3, "max": 5},
+    "advisor_required": true,
+    "registration_deadline": "2026-09-18",
+    "submission_deadline": "2026-10-08",
+    "format": "offline",
+    "location": "杭州（模拟）",
+    "registration_fee": 100,
+    "prizes": {"cash": "未公布", "compute": "冠军算力礼包（模拟）", "voucher": "未公布", "physical": "证书与奖杯（模拟）"},
+    "award_slots": "未公布",
+    "work_requirements": "团队现场展示软件原型（模拟）",
+    "attachment_requirements": "报名表、学生证明、导师确认页（模拟）",
+    "tags": ["软件设计", "团队协作", "Web", "Python"],
+    "sources": [
+      {"url": "https://example.com/simulated-team-2026", "retrieved_at": "模拟数据，不对应真实网页", "evidence": "模拟通知：每队 3-5 人，必须有 1 名指导教师，线下展示。奖金金额未公布。"}
+    ],
+    "unconfirmed": ["现金奖金金额未公布"],
+    "conflicts": [],
+    "data_notice": "模拟赛事数据，仅用于离线功能演示，非真实比赛。"
+  },
+  {
+    "id": "demo-conflict-2026",
+    "name": "【模拟】2026 数字创意智能体挑战赛",
+    "organizer": "【模拟】数字创意教育联合体",
+    "official_url": "https://example.com/simulated-conflict-2026",
+    "eligible_identities": ["本科生", "研究生"],
+    "team": {"min": 1, "max": 3},
+    "advisor_required": "unknown",
+    "registration_deadline": "2026-09-17",
+    "submission_deadline": "2026-09-28",
+    "format": "online",
+    "location": "线上",
+    "registration_fee": null,
+    "prizes": {"cash": "未公布", "compute": "未公布", "voucher": "未公布", "physical": "未公布"},
+    "award_slots": "未公布",
+    "work_requirements": "网页公告写‘提交项目说明’，下载版通知写‘另附演示链接’（模拟冲突）",
+    "attachment_requirements": "来源冲突，待核验",
+    "tags": ["智能体", "内容创作", "AI应用"],
+    "sources": [
+      {"url": "https://example.com/simulated-conflict-2026", "retrieved_at": "模拟数据，不对应真实网页", "evidence": "模拟网页：提交项目说明。"},
+      {"url": "https://example.com/simulated-conflict-2026-notice.pdf", "retrieved_at": "模拟数据，不对应真实网页", "evidence": "模拟下载通知：另附演示链接。"}
+    ],
+    "unconfirmed": ["指导教师要求未确认", "报名费未公布", "奖金类型与金额未公布"],
+    "conflicts": ["网页与下载版通知对演示链接是否属于附件要求表述不一致"],
+    "data_notice": "模拟赛事数据，仅用于离线功能演示，非真实比赛。"
+  },
+  {
+    "id": "demo-expired-2026",
+    "name": "【模拟】2026 春季校园编程赛",
+    "organizer": "【模拟】校园编程协会",
+    "official_url": "https://example.com/simulated-expired-2026",
+    "eligible_identities": ["本科生", "研究生"],
+    "team": {"min": 1, "max": 1},
+    "advisor_required": false,
+    "registration_deadline": "2026-05-01",
+    "submission_deadline": "2026-05-20",
+    "format": "online",
+    "location": "线上",
+    "registration_fee": 0,
+    "prizes": {"cash": "一等奖 3000 元（模拟）", "compute": "无", "voucher": "无", "physical": "证书（模拟）"},
+    "award_slots": "一等奖 1 个（模拟）",
+    "work_requirements": "提交源代码（模拟）",
+    "attachment_requirements": "无（模拟）",
+    "tags": ["编程", "算法", "Python"],
+    "sources": [
+      {"url": "https://example.com/simulated-expired-2026", "retrieved_at": "模拟数据，不对应真实网页", "evidence": "模拟通知：报名截至 2026-05-01。"}
+    ],
+    "unconfirmed": [],
+    "conflicts": [],
+    "data_notice": "模拟赛事数据，仅用于离线功能演示，非真实比赛。"
+  }
+]
